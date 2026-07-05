@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="150" viewBox="0 0 300 150">
+    <text x="10" y="35" font-family="Courier New, monospace" font-size="16" font-weight="bold" fill="#ffffff" stroke="#ffffff" stroke-width="0.6" opacity="0.85" letter-spacing="1">CASE #1969-06-22</text>
+    <text x="10" y="75" font-family="Courier New, monospace" font-size="11" fill="#ffffff" opacity="0.5" letter-spacing="1">CUYAHOGA RIVER</text>
+    <text x="10" y="120" font-family="Courier New, monospace" font-size="11" fill="#ffffff" opacity="0.5" letter-spacing="1">RESTRICTED</text>
+    <text x="160" y="55" font-family="Courier New, monospace" font-size="11" fill="#ffffff" opacity="0.5" letter-spacing="1">1969</text>
+    <text x="160" y="100" font-family="Courier New, monospace" font-size="11" fill="#ffffff" opacity="0.5" letter-spacing="1">CRITICAL</text>
+</svg>
