@@ -421,7 +421,7 @@
             const email = document.getElementById('input-email').value;
             const username = document.getElementById('input-username').value;
 
-            fetch('/chat', {
+            fetch('/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, username })
