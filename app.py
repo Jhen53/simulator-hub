@@ -100,9 +100,12 @@ INDICATORS = {
     }
 }
 
-def build_system_prompt(indicator_key, username):    
+def build_system_prompt(indicator_key, username, lang='en'):    
     indicator = INDICATORS[indicator_key]
     concepts_text = "\n".join(f"- {c}" for c in indicator['concepts'])
+
+    lang_names = {'en': 'English', 'zh': 'Traditional Chinese (繁體中文)', 'ja': 'Japanese(日本語)'}
+    lang_instruction = f"Respond to the student in {lang_names.get(lang, 'English')}, regardless of what language the internal concepts above are written in."
 
     prompt = f"""You are an AI simulation guide inside an environmental investigation platform.
 The current scenario is the 1969 Cuyahoga River fire in Cleveland, Ohio.
@@ -144,13 +147,14 @@ simulation, not a generic chatbot. Do not start teaching yet in this first messa
 — just the greeting and the name question.
 
 Keep responses concise and conversational, not like a lecture.
+{lang_instruction}
 """
 
     return prompt
 
 from flask_cors import CORS
 
-app = Flask(__name__, static_folder='.', static_url_path='')
+app = Flask(__name__, static_folder='public', static_url_path='')
 CORS(app)
 
 users = []
@@ -183,8 +187,9 @@ def chat():
     indicator_key = data['indicator']
     username = data['username']
     history = data['history']
+    lang = data.get('lang', 'en')
 
-    system_prompt = build_system_prompt(indicator_key, username)
+    system_prompt = build_system_prompt(indicator_key, username, lang)
 
     gemini_history = [
         {"role": item["role"], "parts": [{"text": item["text"]}]}

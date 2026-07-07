@@ -5,6 +5,29 @@
     <meta charset="UTF-8">
     <title>Choose Your Question</title>
     <style>
+        #lang-switch {
+            position: fixed;
+            top: 2.4rem;
+            right: 1.5rem;
+            z-index: 10000;
+        }
+
+        #lang-switch select {
+            background: rgba(255, 255, 255, 0.1);
+            border: rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        #lang-switch select option {
+            background: #1a1a1a;
+            color: #ffffff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -20,11 +43,11 @@
         }
 
         .top-bar {
-            background: #8b0000;
+            background: #ffdd00;
             padding: 0.4rem 2rem;
             font-size: 0.75rem;
             letter-spacing: 4px;
-            color: #ffffff;
+            color: #1a1a1a;
             text-transform: uppercase;
             display: flex;
             justify-content: space-between;
@@ -35,15 +58,14 @@
         }
 
         .page-header {
-            border-left: 3px solid #8b0000;
-            padding-left: 1.5rem;
+            padding-left: 0rem;
             margin-bottom: 3rem;
         }
 
         .case-number {
             font-size: 0.7rem;
             letter-spacing: 4px;
-            color: #8b0000;
+            color: #ffdd00;
             text-transform: uppercase;
             margin-bottom: 0.5rem;
         }
@@ -104,7 +126,7 @@
 
         .card:hover {
             background: #2a2a2a;
-            box-shadow: 0 0 20px rgba(139, 0, 0, 0.2);
+            box-shadow: 0 0 20px rgba(255, 213, 0, 0.2);
         }
 
         .card-number {
@@ -118,7 +140,7 @@
             font-size: 0.7rem;
             letter-spacing: 1px;
             text-transform: uppercase;
-            color: #8b0000;
+            color: #ffdd00;
             margin-bottom: 0.8rem;
         }
 
@@ -136,6 +158,13 @@
 </head>
 
 <body>
+    <div id="lang-switch">
+        <select id="lang-select">
+            <option value="en">English</option>
+            <option value="zh">繁體中文</option>
+            <option value="ja">日本語</option>
+        </select>
+    </div>
     <div class="top-bar">
         <span>⚠ RESTRICTED ACCESS — AUTHORIZED PERSONNEL ONLY</span>
         <span>CASE FILE #1969-06-22</span>
@@ -216,9 +245,98 @@
     </div>
 
     <script>
+        const translations = {
+            en: {
+                topBarLeft: "⚠ RESTRICTED ACCESS — AUTHORIZED PERSONNEL ONLY",
+                topBarRight: "CASE FILE #1969-06-22",
+                caseNumber: "Case File #1969-06-22 — Cuyahoga River Environmental Incident",
+                pageTitle: "Cleveland, Ohio. June 22, 1969.",
+                pageDesc: "Observation recorded: river surface opacity above normal threshold. Choose a question to investigate.",
+                sectionLabel: "Select indicator to investigate",
+                indicators: [
+                    { tag: "Turbidity", question: "Why does the water look darker than usual?" },
+                    { tag: "BOD / COD", question: "Why does the river smell so bad?" },
+                    { tag: "Dissolved Oxygen", question: "Why are there no fish in the river?" },
+                    { tag: "Oil Level", question: "Why does the surface of the water look shiny?" },
+                    { tag: "Nitrate / Phosphate", question: "Why is the water foamy near the shore?" },
+                    { tag: "Heavy Metals", question: "Why are people feeling sick after touching the water?" },
+                    { tag: "Temperature", question: "Why is the water so warm?" },
+                    { tag: "TDS / Conductivity", question: "Why does the water feel different from normal water?" },
+                    { tag: "pH / Ammonia", question: "Why are the plants along the river dying?" },
+                    { tag: "Water Quality Index", question: "How do scientists measure how healthy a river is?" }
+                ]
+            },
+            zh: {
+                topBarLeft: "⚠ 限制進入 — 僅限授權人員",
+                topBarRight: "案件檔案 #1969-06-22",
+                caseNumber: "案件檔案 #1969-06-22 — 凱霍加河環境事故",
+                pageTitle: "俄亥俄州，克里夫蘭。1969年6月22日。",
+                pageDesc: "觀測紀錄：河面濁度超出正常門檻。請選擇一項問題進行調查。",
+                sectionLabel: "選擇欲調查之指標",
+                indicators: [
+                    { tag: "濁度", question: "為什麼河水看起來比平常還暗？" },
+                    { tag: "生化需氧量／化學需氧量", question: "為什麼河流的味道這麼難聞？" },
+                    { tag: "溶氧量", question: "為什麼河裡沒有魚？" },
+                    { tag: "油污程度", question: "為什麼水面看起來油亮油亮的？" },
+                    { tag: "硝酸鹽／磷酸鹽", question: "為什麼岸邊的水會起泡沫？" },
+                    { tag: "重金屬", question: "為什麼人們碰到河水後會不舒服？" },
+                    { tag: "溫度", question: "為什麼河水這麼溫熱？" },
+                    { tag: "總溶解固體／導電度", question: "為什麼這水摸起來跟平常的水不一樣？" },
+                    { tag: "酸鹼值／氨含量", question: "為什麼河岸邊的植物正在枯死？" },
+                    { tag: "水質指數", question: "科學家如何測量一條河的健康程度？" }
+                ]
+            },
+            ja: {
+                topBarLeft: "⚠ 立入制限区域 — 許可された職員のみ",
+                topBarRight: "事件ファイル #1969-06-22",
+                caseNumber: "事件ファイル #1969-06-22 — カヤホガ川環境事故",
+                pageTitle: "オハイオ州クリーブランド。1969年6月22日。",
+                pageDesc: "観測記録：川の濁度が通常の基準値を超過。調査する項目を選択せよ。",
+                sectionLabel: "調査する指標を選択",
+                indicators: [
+                    { tag: "濁度", question: "なぜ水がいつもより暗く見えるのか？" },
+                    { tag: "BOD／COD", question: "なぜ川からひどい臭いがするのか？" },
+                    { tag: "溶存酸素", question: "なぜ川に魚がいないのか？" },
+                    { tag: "油分濃度", question: "なぜ水面が光って見えるのか？" },
+                    { tag: "硝酸塩／リン酸塩", question: "なぜ岸辺の水に泡が立っているのか？" },
+                    { tag: "重金属", question: "なぜ水に触れた人々が体調を崩しているのか？" },
+                    { tag: "水温", question: "なぜ水がこんなに温かいのか？" },
+                    { tag: "TDS／電気伝導率", question: "なぜこの水は普段の水と感触が違うのか？" },
+                    { tag: "pH／アンモニア", question: "なぜ川沿いの植物が枯れているのか？" },
+                    { tag: "水質指数", question: "科学者はどのように川の健全性を測定するのか？" }
+                ]
+            }
+        };
+
+        function applyLanguage(lang) {
+            const t = translations[lang];
+            document.querySelector('.top-bar span:first-child').textContent = t.topBarLeft;
+            document.querySelector('.top-bar span:last-child').textContent = t.topBarRight;
+            document.querySelector('.case-number').textContent = t.caseNumber;
+            document.querySelector('.page-header h1').textContent = t.pageTitle;
+            document.querySelector('.page-header p').textContent = t.pageDesc;
+            document.querySelector('.section-label').textContent = t.sectionLabel;
+
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(function (card, index) {
+                card.querySelector('.card-tag').textContent = t.indicators[index].tag;
+                card.querySelector('.card-question').textContent = t.indicators[index].question;
+            });
+        }
+
+        const savedLang = localStorage.getItem('lang') || 'en';
+        document.getElementById('lang-select').value = savedLang;
+        applyLanguage(savedLang);
+
+        document.getElementById('lang-select').addEventListener('change', function () {
+            localStorage.setItem('lang', this.value);
+            applyLanguage(this.value);
+        });
+
         function selectQuestion(indicatorKey) {
             const username = sessionStorage.getItem('username');
-            window.location.href = `/chat-page?indicator=${indicatorKey}&username=${username}`;
+            const lang = localStorage.getItem('lang') || 'en';
+            window.location.href = `/chat-page?indicator=${indicatorKey}&username=${username}&lang=${lang}`;
         }
     </script>
 </body>

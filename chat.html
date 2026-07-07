@@ -148,6 +148,7 @@
         const urlParams = new URLSearchParams(window.location.search);
         const indicatorKey = urlParams.get('indicator');
         const username = urlParams.get('username');
+        const lang = urlParams.get('lang') || 'en';
 
         let history = [];
         async function sendToAI() {
@@ -157,7 +158,8 @@
                 body: JSON.stringify({
                     indicator: indicatorKey,
                     username: username,
-                    history: history
+                    history: history,
+                    lang: lang
                 })
             });
 

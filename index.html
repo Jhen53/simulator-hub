@@ -5,6 +5,29 @@
     <meta charset="UTF-8">
     <title>Simulator Hub</title>
     <style>
+        #lang-switch {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 10000;
+        }
+
+        #lang-switch select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            outline: none;
+        }
+
+        #lang-switch select option {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
         body {
             background-color: #050d12;
             color: #ffffff;
@@ -340,7 +363,7 @@
             z-index: 9999;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 1s;
+            transition: opacity 0.6s;
         }
 
         #overlay.active {
@@ -348,36 +371,51 @@
             pointer-events: all;
         }
 
-        #overlay-text {
-            color: #ffffff;
-            font-size: 4rem;
-            opacity: 0;
-            transition: opacity 1s;
-            animation: fadeInOut 2.5s forwards;
+        #terminal-box {
+            width: 700px;
+            max-width: 85%;
+            max-height: 80vh;
+            overflow-y: auto;
+            color: #e0e0e0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            line-height: 1.7;
         }
 
-        @keyframes fadeInOut {
-            0% {
+        #terminal-text {
+            white-space: pre-wrap;
+            font-family: inherit;
+        }
+
+        #terminal-text::after {
+            content: '█';
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% {
                 opacity: 0;
             }
+        }
 
-            30% {
-                opacity: 1;
-            }
-
-            70% {
-                opacity: 1;
-            }
-
-            100% {
-                opacity: 0;
-            }
+        #terminal-prompt {
+            margin-top: 2rem;
+            opacity: 0.5;
+            font-size: 0.85rem;
+            display: none;
         }
     </style>
 
 </head>
 
 <body>
+    <div id="lang-switch">
+        <select id="lang-select">
+            <option value="en">English</option>
+            <option value="zh">繁體中文</option>
+            <option value="ja">日本語</option>
+        </select>
+    </div>
 
     <nav>
 
@@ -407,9 +445,138 @@
     </div>
 
     <div id="overlay">
-        <h1 id="overlay-text">The simulation begins.</h1>
+        <div id="terminal-box">
+            <pre id="terminal-text"></pre>
+            <div id="terminal-prompt">Press Enter to continue</div>
+        </div>
     </div>
     <script>
+        const translations = {
+            en: {
+                titleSmall: "Quality Education, Reimagine",
+                titleBig: "Future",
+                subtitle: "A lesson model for a new Generation.",
+                startBtn: "Start",
+                modalTitle: "Create Account",
+                modalSubtitle: "Join to start your simulation",
+                emailPlaceholder: "Email address",
+                usernamePlaceholder: "Username",
+                continueBtn: "Continue",
+                welcomeTitle: (name) => `Welcome, ${name}!`,
+                welcomeSubtitle: "Your simulation is ready.",
+                enterBtn: "Enter",
+                briefing: (name) => `MEMORANDUM
+FROM: Cleveland Division of Water Pollution Control
+TO: Field Agent ${name}
+RE: Incident #1969-06-22 — Cuyahoga River
+
+Agent, you are being assigned to an active incident.
+
+June 22, 1969, 06:22 AM. Debris and oil slicks on the Cuyahoga River caught fire near the Republic Steel plant.
+
+This is not the river's first fire. Industrial discharge has accumulated for decades.
+
+Fire crews have contained the blaze. The cause has not yet been fully assessed.
+
+Your assignment: investigate each water quality indicator, determine what led to this, and help resolve the crisis.
+
+Review the incident data before taking any action in the field.
+
+Report to the field. Remember, this task carries high risk.
+
+Think carefully before making any decision.`
+            },
+            zh: {
+                titleSmall: "翻轉教育，看見未來",
+                titleBig: "Future",
+                subtitle: "為新世代打造的學習模式",
+                startBtn: "開始",
+                modalTitle: "建立帳號",
+                modalSubtitle: "加入以開始你的模擬任務",
+                emailPlaceholder: "電子郵件",
+                usernamePlaceholder: "使用者名稱",
+                continueBtn: "繼續",
+                welcomeTitle: (name) => `歡迎，${name}！`,
+                welcomeSubtitle: "你的模擬任務已經準備就緒。",
+                enterBtn: "進入",
+                briefing: (name) => `機密文件
+發文者：克里夫蘭水污染防治處
+收文者：特派探員 ${name}
+案號：#1969-06-22 — 凱霍加河事件
+
+探員，你已被指派調查一起現行事故。
+
+1969年6月22日，上午6時22分。凱霍加河上的油污與雜物於瑞普林鋼鐵廠附近起火。
+
+這並非該河首次起火，數十年來的工業排放物已大量累積。
+
+消防隊已控制火勢，起火原因尚未完全查明。
+
+你的任務：逐一調查各項水質指標，釐清事故起因，並協助解決這場危機。
+
+在採取任何行動前，請先審閱事故相關資料。
+
+前往現場報到，切記，本任務風險極高。
+
+做出任何決定前務必謹慎思考。`
+            },
+            ja: {
+                titleSmall: "教育を変える、未来を創る",
+                titleBig: "Future",
+                subtitle: "新しい世代のための学びのかたち",
+                startBtn: "はじめる",
+                modalTitle: "アカウント作成",
+                modalSubtitle: "シミュレーションに参加しよう",
+                emailPlaceholder: "メールアドレス",
+                usernamePlaceholder: "ユーザー名",
+                continueBtn: "次へ",
+                welcomeTitle: (name) => `ようこそ、${name}さん！`,
+                welcomeSubtitle: "シミュレーションの準備が整いました。",
+                enterBtn: "入る",
+                briefing: (name) => `極秘文書
+発信元：クリーブランド水質汚染対策局
+宛先：特別捜査官 ${name}
+案件番号：#1969-06-22 — カヤホガ川事件
+
+エージェント、現在進行中の事案への配属を命じる。
+
+1969年6月22日、午前6時22分。カヤホガ川の油膜と浮遊物が、リパブリック製鉄所付近で発火した。
+
+この川が炎上したのはこれが初めてではない。数十年にわたる工業排水の蓄積が原因とみられる。
+
+消防隊は鎮火に成功したが、出火原因はまだ完全には特定されていない。
+
+任務内容：各水質指標を調査し、原因を突き止め、この危機の解決に協力せよ。
+
+現場での行動前に、必ず事案データを確認すること。
+
+現場へ向かえ。この任務にはリスクが伴う。
+
+決断は慎重に。`
+            }
+        };
+        function applyLanguage(lang) {
+            const t = translations[lang];
+            document.querySelector('.title-small').textContent = t.titleSmall;
+            document.querySelector('.title-big').textContent = t.titleBig;
+            document.querySelector('.subtitle').textContent = t.subtitle;
+            document.querySelector('.btn-start').textContent = t.startBtn;
+            document.querySelector('.modal-box h2').textContent = t.modalTitle;
+            document.querySelector('.modal-box p').textContent = t.modalSubtitle;
+            document.getElementById('input-email').placeholder = t.emailPlaceholder;
+            document.getElementById('input-username').placeholder = t.usernamePlaceholder;
+            document.getElementById('btn-submit').textContent = t.continueBtn;
+        }
+
+        const savedLang = localStorage.getItem('lang') || 'en';
+        document.getElementById('lang-select').value = savedLang;
+        applyLanguage(savedLang);
+
+        document.getElementById('lang-select').addEventListener('change', function () {
+            localStorage.setItem('lang', this.value);
+            applyLanguage(this.value);
+        })
+
         const modal = document.getElementById('modal');
         modal.addEventListener('click', function (e) {
             if (e.target === modal) {
@@ -430,25 +597,52 @@
                 .then(data => {
                     if (data.success) {
                         sessionStorage.setItem('username', data.username);
+                        const currentLang = localStorage.getItem('lang') || 'en';
+                        const t = translations[currentLang];
+
                         document.querySelector('.modal-box').innerHTML = `
-                        <h2>Welcome, ${data.username}!</h2>
-                        <p>Your simulation is ready.</p>
-                        <button id="btn-enter">Enter</button>
-                        `;
+        <h2>${t.welcomeTitle(data.username)}</h2>
+        <p>${t.welcomeSubtitle}</p>
+        <button id="btn-enter">${t.enterBtn}</button>
+        `;
 
                         document.getElementById('btn-enter').addEventListener('click', function () {
                             modal.classList.remove('active');
-                            document.getElementById('overlay-text').style.animation = 'none';
-                            document.getElementById('overlay-text').offsetHeight;
-                            document.getElementById('overlay-text').style.animation = 'fadeInOut 2.5s forwards';
                             document.getElementById('overlay').classList.add('active');
-                            setTimeout(function () {
+                            startTypewriter();
+                        });
+
+                        const briefingText = t.briefing(data.username);
+
+                        let typewriterDone = false;
+
+                        function startTypewriter() {
+                            const textEl = document.getElementById('terminal-text');
+                            const promptEl = document.getElementById('terminal-prompt');
+                            let i = 0;
+
+                            function typeNextChar() {
+                                if (i < briefingText.length) {
+                                    textEl.textContent += briefingText.charAt(i);
+                                    i++;
+                                    setTimeout(typeNextChar, 20);
+                                } else {
+                                    typewriterDone = true;
+                                    promptEl.style.display = 'block';
+                                }
+                            }
+
+                            typeNextChar();
+                        }
+
+                        document.addEventListener('keydown', function (e) {
+                            if (e.key === 'Enter' && typewriterDone) {
                                 window.location.href = '/questions';
-                            }, 2500);
+                            }
                         });
                     }
                 });
-        });
+    });
     </script>
 
 </body>
