@@ -154,6 +154,68 @@
         .card:hover .card-question {
             color: #ffffff;
         }
+
+        .section-label-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #333;
+        }
+
+        .section-label-row .section-label {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .selection-status {
+            background: #ffdd00;
+            color: #1a1a1a;
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .card.selected {
+            box-shadow: 0 0 20px rgba(255, 213, 0, 0.2);
+            background: #2a2a2a;
+        }
+
+        .card-checkbox {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            accent-color: #b2b2b2;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .start-investigation-btn {
+            display: block;
+            margin: 2rem auto 0;
+            padding: 1rem 3rem;
+            background: #ffdd00;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            opacity: 0.3;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+
+        .start-investigation-btn.active {
+            opacity: 1;
+            pointer-events: all;
+        }
     </style>
 </head>
 
@@ -177,71 +239,114 @@
             <p>Observation recorded: river surface opacity above normal threshold. Choose a question to investigate.</p>
         </div>
 
-        <div class="section-label">Select indicator to investigate</div>
+        <div class="section-label-row">
+            <div class="section-label">Select indicator to investigate</div>
+            <div class="selection-status" id="selection-status">已選擇 0 / 3 項</div>
+        </div>
 
         <div class="cards-grid">
 
-            <div class="card" onclick="selectQuestion('turbidity')">
+            <div class="card" data-indicator="turbidity">
                 <div class="card-number">001</div>
                 <div class="card-tag">Turbidity</div>
                 <div class="card-question">Why does the water look darker than usual?</div>
+                <input type="checkbox" class="card-checkbox">
             </div>
 
-            <div class="card" onclick="selectQuestion('bod_cod')">
+            <div class="card" data-indicator="bod_cod">
                 <div class="card-number">002</div>
                 <div class="card-tag">BOD / COD</div>
                 <div class="card-question">Why does the river smell so bad?</div>
+                <input type="checkbox" class="card-checkbox">
             </div>
 
-            <div class="card" onclick="selectQuestion('dissolved_oxygen')">
+            <div class="card" data-indicator="dissolved_oxygen">
                 <div class="card-number">003</div>
                 <div class="card-tag">Dissolved Oxygen</div>
                 <div class="card-question">Why are there no fish in the river?</div>
+                <input type="checkbox" class="card-checkbox">
             </div>
 
-            <div class="card" onclick="selectQuestion('oil_level')">
+            <div class="card" data-indicator="oil_level">
                 <div class="card-number">004</div>
                 <div class="card-tag">Oil Level</div>
                 <div class="card-question">Why does the surface of the water look shiny?</div>
+                <input type="checkbox" class="card-checkbox">
             </div>
 
-            <div class="card" onclick="selectQuestion('nutrients')">
+            <div class="card" data-indicator="nutrients">
                 <div class="card-number">005</div>
                 <div class="card-tag">Nitrate / Phosphate</div>
                 <div class="card-question">Why is the water foamy near the shore?</div>
+                <input type="checkbox" class="card-checkbox">
             </div>
 
-            <div class="card" onclick="selectQuestion('heavy_metals')">
+            <div class="card" data-indicator="heavy_metals">
                 <div class="card-number">006</div>
                 <div class="card-tag">Heavy Metals</div>
                 <div class="card-question">Why are people feeling sick after touching the water?</div>
+                <input type="checkbox" class="card-checkbox">
             </div>
 
-            <div class="card" onclick="selectQuestion('temperature')">
+            <div class="card" data-indicator="temperature">
                 <div class="card-number">007</div>
                 <div class="card-tag">Temperature</div>
                 <div class="card-question">Why is the water so warm?</div>
+                <input type="checkbox" class="card-checkbox">
             </div>
 
-            <div class="card" onclick="selectQuestion('tds')">
+            <div class="card" data-indicator="tds">
                 <div class="card-number">008</div>
                 <div class="card-tag">TDS / Conductivity</div>
                 <div class="card-question">Why does the water feel different from normal water?</div>
+                <input type="checkbox" class="card-checkbox">
             </div>
 
-            <div class="card" onclick="selectQuestion('ph')">
+            <div class="card" data-indicator="ph">
                 <div class="card-number">009</div>
                 <div class="card-tag">pH / Ammonia</div>
                 <div class="card-question">Why are the plants along the river dying?</div>
+                <input type="checkbox" class="card-checkbox">
             </div>
 
-            <div class="card" onclick="selectQuestion('wqi')">
+            <div class="card" data-indicator="wqi">
                 <div class="card-number">010</div>
                 <div class="card-tag">Water Quality Index</div>
                 <div class="card-question">How do scientists measure how healthy a river is?</div>
+                <input type="checkbox" class="card-checkbox">
+            </div>
+
+            <div class="card" data-indicator="fire_chemistry">
+                <div class="card-number">011</div>
+                <div class="card-tag">Fire Chemistry</div>
+                <div class="card-question">Why did the river actually catch fire?</div>
+                <input type="checkbox" class="card-checkbox">
+            </div>
+
+            <div class="card" data-indicator="e_coli">
+                <div class="card-number">012</div>
+                <div class="card-tag">E. coli / Bacteria</div>
+                <div class="card-question">Why might this water make people sick even if it looks clear?</div>
+                <input type="checkbox" class="card-checkbox">
+            </div>
+
+            <div class="card" data-indicator="eutrophication">
+                <div class="card-number">013</div>
+                <div class="card-tag">Eutrophication</div>
+                <div class="card-question">Why did so many fish die after the algae disappeared?</div>
+                <input type="checkbox" class="card-checkbox">
+            </div>
+
+            <div class="card" data-indicator="residual_chlorine">
+                <div class="card-number">014</div>
+                <div class="card-tag">Residual Chlorine</div>
+                <div class="card-question">Why does treated water still need careful monitoring?</div>
+                <input type="checkbox" class="card-checkbox">
             </div>
 
         </div>
+
+        <button class="start-investigation-btn" id="start-btn">Start Investigation</button>
     </div>
 
     <script>
@@ -263,7 +368,11 @@
                     { tag: "Temperature", question: "Why is the water so warm?" },
                     { tag: "TDS / Conductivity", question: "Why does the water feel different from normal water?" },
                     { tag: "pH / Ammonia", question: "Why are the plants along the river dying?" },
-                    { tag: "Water Quality Index", question: "How do scientists measure how healthy a river is?" }
+                    { tag: "Water Quality Index", question: "How do scientists measure how healthy a river is?" },
+                    { tag: "Fire Chemistry", question: "Why did the river actually catch fire?" },
+                    { tag: "E. coli / Bacteria", question: "Why might this water make people sick even if it looks clear?" },
+                    { tag: "Eutrophication", question: "Why did so many fish die after the algae disappeared?" },
+                    { tag: "Residual Chlorine", question: "Why does treated water still need careful monitoring?" }
                 ]
             },
             zh: {
@@ -283,7 +392,11 @@
                     { tag: "溫度", question: "為什麼河水這麼溫熱？" },
                     { tag: "總溶解固體／導電度", question: "為什麼這水摸起來跟平常的水不一樣？" },
                     { tag: "酸鹼值／氨含量", question: "為什麼河岸邊的植物正在枯死？" },
-                    { tag: "水質指數", question: "科學家如何測量一條河的健康程度？" }
+                    { tag: "水質指數", question: "科學家如何測量一條河的健康程度？" },
+                    { tag: "起火化學", question: "為什麼這條河真的燒起來了？" },
+                    { tag: "大腸桿菌／病原菌", question: "為什麼這水看起來清澈卻可能讓人生病？" },
+                    { tag: "優養化", question: "為什麼藻類消失後反而死了這麼多魚？" },
+                    { tag: "殘餘氯與消毒", question: "為什麼處理過的水還需要小心監測？" }
                 ]
             },
             ja: {
@@ -303,10 +416,71 @@
                     { tag: "水温", question: "なぜ水がこんなに温かいのか？" },
                     { tag: "TDS／電気伝導率", question: "なぜこの水は普段の水と感触が違うのか？" },
                     { tag: "pH／アンモニア", question: "なぜ川沿いの植物が枯れているのか？" },
-                    { tag: "水質指数", question: "科学者はどのように川の健全性を測定するのか？" }
+                    { tag: "水質指数", question: "科学者はどのように川の健全性を測定するのか？" },
+                    { tag: "発火の化学", question: "なぜ川は実際に燃え上がったのか？" },
+                    { tag: "大腸菌／病原菌", question: "なぜ透明に見える水でも人を病気にすることがあるのか？" },
+                    { tag: "富栄養化", question: "なぜ藻が消えた後に多くの魚が死んだのか？" },
+                    { tag: "残留塩素と消毒", question: "なぜ処理済みの水でも注意深い監視が必要なのか？" }
                 ]
             }
         };
+
+        const selectedIndicators = [];
+        const MAX_SELECT = 3;
+
+        function updateSelectionStatus() {
+            const statusText = {
+                en: `Selected ${selectedIndicators.length} / ${MAX_SELECT}`,
+                zh: `已選擇 ${selectedIndicators.length} / ${MAX_SELECT} 項`,
+                ja: `選択済み ${selectedIndicators.length} / ${MAX_SELECT}`
+            };
+            const currentLang = localStorage.getItem('lang') || 'en';
+            document.getElementById('selection-status').textContent = statusText[currentLang];
+
+            const startBtn = document.getElementById('start-btn');
+            if (selectedIndicators.length === MAX_SELECT) {
+                startBtn.classList.add('active');
+            } else {
+                startBtn.classList.remove('active');
+            }
+        }
+
+        document.querySelectorAll('.card').forEach(function (card) {
+            const checkbox = card.querySelector('.card-checkbox');
+            const indicator = card.dataset.indicator;
+
+            checkbox.addEventListener('change', function () {
+                if (checkbox.checked) {
+                    if (selectedIndicators.length >= MAX_SELECT) {
+                        checkbox.checked = false;
+                        return;
+                    }
+                    selectedIndicators.push(indicator);
+                    card.classList.add('selected');
+                } else {
+                    const index = selectedIndicators.indexOf(indicator);
+                    if (index > -1) selectedIndicators.splice(index, 1);
+                    card.classList.remove('selected');
+                }
+                updateSelectionStatus();
+            });
+
+            card.addEventListener('click', function (e) {
+                if (e.target !== checkbox) {
+                    checkbox.checked = !checkbox.checked;
+                    checkbox.dispatchEvent(new Event('change'));
+                }
+            });
+        });
+
+        document.getElementById('start-btn').addEventListener('click', function () {
+            if (selectedIndicators.length !== MAX_SELECT) return;
+            const username = sessionStorage.getItem('username');
+            const lang = localStorage.getItem('lang') || 'en';
+            const indicatorList = selectedIndicators.join(',');
+            window.location.href = `/chat-page?indicators=${indicatorList}&username=${username}&lang=${lang}&step=0`;
+        });
+
 
         function applyLanguage(lang) {
             const t = translations[lang];
@@ -327,17 +501,13 @@
         const savedLang = localStorage.getItem('lang') || 'en';
         document.getElementById('lang-select').value = savedLang;
         applyLanguage(savedLang);
+        updateSelectionStatus();
 
         document.getElementById('lang-select').addEventListener('change', function () {
             localStorage.setItem('lang', this.value);
             applyLanguage(this.value);
+            updateSelectionStatus();
         });
-
-        function selectQuestion(indicatorKey) {
-            const username = sessionStorage.getItem('username');
-            const lang = localStorage.getItem('lang') || 'en';
-            window.location.href = `/chat-page?indicator=${indicatorKey}&username=${username}&lang=${lang}`;
-        }
     </script>
 </body>
 

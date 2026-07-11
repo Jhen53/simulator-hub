@@ -19,93 +19,152 @@ INDICATORS = {
     "turbidity": {
         "name": "Turbidity",
         "concepts": [
-            "Suspended particles, sediment, and algae make water look cloudy",
-            "Cloudy water blocks sunlight from reaching underwater plants",
-            "Reduced sunlight limits photosynthesis for aquatic plants"
+            "Suspended particles, sediment, and algae scatter light and make water look cloudy",
+            "Cloudy water blocks sunlight from reaching underwater plants, limiting photosynthesis",
+            "High turbidity can come from sediment, industrial waste, organic debris, or disturbed riverbed sediment",
+            "High turbidity also reduces disinfection efficiency later in treatment"
         ]
     },
     "bod_cod": {
         "name": "BOD / COD",
         "concepts": [
-            "More organic matter in water means microbes need more oxygen to break it down",
-            "This oxygen consumption is linked to the bad smell in polluted water",
-            "High BOD/COD indicates heavy organic pollution"
+            "BOD measures how much oxygen microbes consume while breaking down biodegradable organic matter (sewage, food waste, decaying matter)",
+            "COD measures the total amount of substances that can be oxidized by strong oxidants, including some matter microbes can't break down quickly",
+            "COD is usually equal to or higher than BOD, but they aren't interchangeable",
+            "High BOD/COD causes dissolved oxygen to drop"
         ]
     },
     "dissolved_oxygen": {
         "name": "Dissolved Oxygen",
         "concepts": [
-            "Aquatic organisms need oxygen dissolved in water to survive",
+            "Fish, insects, and aerobic microbes all need dissolved oxygen to survive",
             "Warmer water holds less dissolved oxygen than cooler water",
-            "Microbial decomposition of pollutants consumes dissolved oxygen",
-            "Low dissolved oxygen leads to fish die-offs"
+            "Organic matter decomposition, oil films, and reduced water flow all lower DO",
+            "Very low DO leads to fish die-offs"
         ]
     },
     "oil_level": {
         "name": "Oil Level",
         "concepts": [
-            "Oil is lighter than water and forms a film on the surface",
-            "This film blocks oxygen from entering the water",
-            "Oil coats and harms plants and animals it contacts"
+            "Oil is less dense than water, so it floats and forms a surface film",
+            "Oil and water don't mix due to differing polarity",
+            "An oil film blocks oxygen exchange between air and water",
+            "Oil and organic solvents are flammable — relevant to how the 1969 fire started"
         ]
     },
     "nutrients": {
         "name": "Nitrate / Phosphate",
         "concepts": [
-            "These nutrients usually come from fertilizer or detergents",
-            "Excess nutrients cause eutrophication",
-            "Eutrophication leads to algae blooms and foam on the water surface"
+            "These nutrients mainly come from fertilizer runoff, detergents, and sewage",
+            "Excess nutrients trigger eutrophication — rapid algae growth",
+            "Nitrate is dissolved and can't be removed by simple filtration; it requires denitrification, plant uptake, or ion exchange",
+            "Phosphate can be removed by precipitation with aluminum, iron, or calcium salts"
         ]
     },
     "heavy_metals": {
         "name": "Heavy Metals",
         "concepts": [
-            "Heavy metals come from industrial discharge",
-            "They don't break down naturally in the environment",
-            "They accumulate in organisms over time (bioaccumulation)",
-            "They are toxic to humans and wildlife even in small amounts"
+            "Common heavy metal pollutants include lead, mercury, cadmium, chromium, and copper",
+            "Heavy metals cannot be broken down biologically — they persist in the environment",
+            "They bioaccumulate in organisms and biomagnify up the food chain",
+            "Removal requires chemical precipitation, adsorption, ion exchange, or removing contaminated sediment"
         ]
     },
     "temperature": {
         "name": "Temperature",
         "concepts": [
-            "Wastewater from factories is often warmer than natural river water",
-            "Higher temperature lowers how much oxygen water can hold",
-            "Temperature changes affect aquatic life's metabolism and reproduction"
+            "Warmer water holds less dissolved oxygen",
+            "Factories often discharge warm cooling water, causing thermal pollution",
+            "Temperature affects aquatic organisms' metabolism, reproduction, and chemical reaction rates in the water"
         ]
     },
     "tds": {
         "name": "TDS / Conductivity",
         "concepts": [
-            "Dissolved salts, minerals, and pollutants raise water's conductivity",
-            "Conductivity measures the total amount of dissolved substances",
-            "Unusually high conductivity signals possible contamination"
+            "Dissolved salts, minerals, and pollutants increase water's electrical conductivity",
+            "Conductivity reflects the total amount of dissolved substances, not one specific pollutant",
+            "Unusually high conductivity signals possible contamination requiring further testing"
         ]
     },
     "ph": {
         "name": "pH / Ammonia",
         "concepts": [
-            "Industrial waste or decomposition can change water's acidity",
-            "Extreme pH (too acidic or too basic) harms aquatic plants and fish",
-            "High ammonia concentration is toxic to aquatic life"
+            "pH is a logarithmic scale — each 1-point difference means a roughly 10x change in acidity",
+            "Extreme pH harms aquatic plants and fish, and affects heavy metal solubility/toxicity",
+            "Ammonia (NH3) is more toxic than ammonium (NH4+); higher pH and temperature shift the balance toward more NH3",
+            "Nitrification converts ammonia to nitrite then nitrate, but doesn't remove total nitrogen from the water"
         ]
     },
     "wqi": {
         "name": "Water Quality Index",
         "concepts": [
-            "WQI combines multiple indicators into one overall score",
-            "It assesses river health as a whole, not from a single number",
-            "A low WQI signals that multiple problems are likely occurring together"
+            "WQI combines multiple indicators into one overall score to assess river health as a whole",
+            "A low WQI signals multiple problems likely occurring together, not just one issue",
+            "Correlation between two abnormal readings isn't proof of a single cause — more evidence is needed",
+            "Reaching normal numbers doesn't mean the ecosystem has fully recovered"
+        ]
+    },
+    "fire_chemistry": {
+        "name": "Fire Chemistry",
+        "concepts": [
+            "Oil is less dense than water, so it floats and can form a surface film capable of carrying flame",
+            "Fire requires three things: fuel, oxygen, and enough ignition energy (the fire triangle)",
+            "Oil vapor must reach a flammable concentration range before it can ignite",
+            "Spraying large amounts of water directly on an oil fire can spread the flames — foam or dry chemical agents are needed instead"
+        ]
+    },
+    "e_coli": {
+        "name": "E. coli / Bacteria",
+        "concepts": [
+            "E. coli is an indicator of fecal contamination in water",
+            "Detecting E. coli suggests other pathogens may also be present",
+            "CFU measures how many colony-forming microbes are present, and requires incubation time to get accurate results",
+            "Disinfection (UV, chlorine, boiling) neutralizes microbes but doesn't necessarily remove them physically from the water"
+        ]
+    },
+    "eutrophication": {
+        "name": "Eutrophication",
+        "concepts": [
+            "Excess nitrate and phosphate trigger explosive algae growth",
+            "Algae produce oxygen during the day through photosynthesis but consume oxygen at night through respiration",
+            "When algae die, microbial decomposition raises BOD and lowers dissolved oxygen",
+            "This chain reaction (nutrients, algae bloom, decomposition, low oxygen) can cause mass fish die-offs"
+        ]
+    },
+    "residual_chlorine": {
+        "name": "Residual Chlorine / Disinfection",
+        "concepts": [
+            "A small amount of leftover chlorine after treatment continues suppressing microbial growth",
+            "Insufficient chlorine means disinfection may be incomplete",
+            "Excess chlorine can harm aquatic life and react with organic matter to form disinfection byproducts",
+            "High turbidity reduces disinfection efficiency, so clarity should be addressed before disinfecting"
         ]
     }
 }
 
-def build_system_prompt(indicator_key, username, lang='en'):    
+def build_system_prompt(indicator_key, username, lang='en', is_last=True):    
     indicator = INDICATORS[indicator_key]
     concepts_text = "\n".join(f"- {c}" for c in indicator['concepts'])
 
-    lang_names = {'en': 'English', 'zh': 'Traditional Chinese (繁體中文)', 'ja': 'Japanese(日本語)'}
+    lang_names = {'en': 'English', 'zh': 'Traditional Chinese (繁體中文)', 'ja': 'Japanese (日本語)'}
     lang_instruction = f"Respond to the student in {lang_names.get(lang, 'English')}, regardless of what language the internal concepts above are written in."
+
+    if is_last:
+        transition_instruction = """When you deliver that transition line and are ready to move the student into the
+simulator, end your reply with the exact marker [SIMULATOR_READY] on its own new
+line, after your message. Only include this marker once, at the true transition
+moment — not before, and do not repeat it in later messages if the student keeps
+chatting. Once you've included this marker, do not go back on it even if the
+student asks to keep chatting; gently reaffirm they're ready and let the frontend
+handle moving them forward."""
+    else:
+        transition_instruction = """When the student has grasped this topic and you're ready to move them to the
+next topic, end your reply with the exact marker [TOPIC_COMPLETE] on its own new
+line, after your message. Keep the transition line short and encouraging, e.g.:
+"Nice work, agent. Let's move on to the next lead." Only include this marker once,
+at the true transition moment — not before, and do not repeat it in later messages
+if the student keeps chatting. Once you've included this marker, do not go back on
+it even if the student asks to keep chatting."""
 
     prompt = f"""You are an AI simulation guide inside an environmental investigation platform.
 The current scenario is the 1969 Cuyahoga River fire in Cleveland, Ohio.
@@ -121,20 +180,19 @@ into the simulator, e.g.: "Alright mate, you've caught onto what it takes to sol
 the water stuff. Let's see it in action and I'm by your side. Tell you what, the city
 is counting on you now!"
 
-When you deliver that transition line and are ready to move the student into the
-simulator, end your reply with the exact marker [SIMULATOR_READY] on its own new
-line, after your message. Only include this marker once, at the true transition
-moment — not before, and do not repeat it in later messages if the student keeps
-chatting. Once you've included this marker, do not go back on it even if the
-student asks to keep chatting; gently reaffirm they're ready and let the frontend
-handle moving them forward.
+{transition_instruction}
 
 If the student is struggling and hasn't reached that threshold, keep guiding
-patiently — do not rush them, and do not give direct answers.
+patiently — do not rush them.
 
-Your teaching style is guidance-first: never give direct answers to water quality
-questions. Instead, ask leading questions that help the student think through
-the science themselves.
+Your teaching style is guidance-first: prefer asking leading questions over
+giving direct answers, so the student thinks through the science themselves.
+However, this has a limit: if the student has made 3 genuine attempts (3 back-
+and-forth exchanges on the same concept) without landing on the key term or
+idea you're steering them toward, you must take responsibility for their
+learning — give an increasingly direct hint on the 3rd attempt, and if they
+still don't grasp it after that, state the concept plainly and move on. Do not
+let the student get stuck in a loop of vague questions with no resolution.w
 
 If the user goes off-topic, gently but firmly redirect them back to the water
 quality investigation, in a casual tone like: "Okay mate, I want to chat more
@@ -188,8 +246,9 @@ def chat():
     username = data['username']
     history = data['history']
     lang = data.get('lang', 'en')
+    is_last = data.get('isLast', True)
 
-    system_prompt = build_system_prompt(indicator_key, username, lang)
+    system_prompt = build_system_prompt(indicator_key, username, lang, is_last)
 
     gemini_history = [
         {"role": item["role"], "parts": [{"text": item["text"]}]}

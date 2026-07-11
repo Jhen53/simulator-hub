@@ -139,7 +139,7 @@
         }
 
         .title-small {
-            font-size: 2rem;
+            font-size: clamp(1.2rem, 2vw, 2rem);
             font-weight: bold;
             margin: 0.5;
             line-height: 1;
@@ -147,17 +147,17 @@
         }
 
         .title-big {
-            font-size: 15rem;
+            font-size: clamp(5rem, 14vw, 15rem);
             font-weight: bold;
             margin: 0;
             line-height: 0.9;
             transform: translateX(-20px) scaleY(1.5);
-            letter-spacing: -15px;
+            letter-spacing: clamp(-8px, -1vw, -15px);
             text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
         }
 
         .subtitle {
-            font-size: 3rem;
+            font-size: clamp(1.3rem, 2.5vw, 3rem);
             margin-top: 2rem;
         }
 
@@ -642,7 +642,7 @@ Think carefully before making any decision.`
                         });
                     }
                 });
-    });
+        });
     </script>
 
 </body>
