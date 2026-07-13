@@ -192,9 +192,7 @@
             } else if (topicComplete) {
                 document.getElementById('chat-input').disabled = true;
                 document.getElementById('chat-send').disabled = true;
-                setTimeout(function () {
-                    window.location.href = `/chat-page?indicators=${indicatorsParam}&username=${username}&lang=${lang}&step=${step + 1}`;
-                }, 2500);
+                showNextTopicPrompt();
             }
         }
 
@@ -214,6 +212,29 @@
 
             sendToAI();
         });
+
+        function showNextTopicPrompt() {
+            const prompt = document.createElement('div');
+            prompt.style.cssText = `
+        margin-top: 1rem;
+        padding: 1rem;
+        text-align: center;
+        color: #888;
+        font-size: 0.85rem;
+        opacity: 0.7;
+    `;
+            prompt.textContent = 'Press Enter when you\'re ready to continue';
+            chatMessages.appendChild(prompt);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            function goToNextTopic(e) {
+                if (e.key === 'Enter') {
+                    document.removeEventListener('keydown', goToNextTopic);
+                    window.location.href = `/chat-page?indicators=${indicatorsParam}&username=${username}&lang=${lang}&step=${step + 1}`;
+                }
+            }
+            document.addEventListener('keydown', goToNextTopic);
+        }
 
         function showCompletionCard() {
             const card = document.createElement('div');
